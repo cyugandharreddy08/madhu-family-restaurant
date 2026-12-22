@@ -401,6 +401,31 @@ export default function CustomerWebsite() {
       {activeTab === 'menu' && (
         <main className="flex-1 max-w-5xl mx-auto w-full px-3.5 py-4 space-y-4">
           
+          {/* Editorial Heritage Welcome Banner */}
+          <section className="relative overflow-hidden rounded-2xl border border-[#F59E0B]/20 bg-gradient-to-r from-[#241811] via-[#1C130E] to-[#241811] px-4 py-3 shadow-[0_6px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#F59E0B] block">
+                  Kurnool Heritage Dining · {activeTable.name}
+                </span>
+                <h2 className="font-serif text-sm sm:text-base font-bold text-[#FFF8F0] mt-0.5 truncate">
+                  Rayalaseema Ruchulu — Freshly Prepared to Order
+                </h2>
+              </div>
+              <button
+                onClick={() => setDietaryFilter(dietaryFilter === 'CHEF_SPECIAL' ? 'ALL' : 'CHEF_SPECIAL')}
+                className={`h-8 px-3 rounded-xl text-[11px] font-semibold border transition-all flex items-center gap-1.5 flex-shrink-0 active:scale-95 ${
+                  dietaryFilter === 'CHEF_SPECIAL'
+                    ? 'bg-[#F59E0B] text-black border-[#F59E0B] font-bold shadow'
+                    : 'bg-[#140E0A]/80 text-[#F59E0B] border-[#F59E0B]/30 hover:border-[#F59E0B]'
+                }`}
+              >
+                <Star className="w-3.5 h-3.5" />
+                <span>Chef's Picks</span>
+              </button>
+            </div>
+          </section>
+
           {/* Running Bill Sticky Reminder if Table Has Active Fired Orders */}
           {tableBill.grandTotal > 0 && (
             <div className="p-3 bg-gradient-to-r from-[#2B1D15] to-[#1C130E] border border-[#F59E0B]/40 rounded-2xl flex items-center justify-between gap-3 shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
@@ -447,27 +472,37 @@ export default function CustomerWebsite() {
               )}
             </div>
 
-            {/* Quick Dietary Filters: Tactile Pills */}
+            {/* Quick Dietary Filters: Clean Editorial Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-none">
               {[
-                { code: 'ALL', label: 'All Dishes' },
-                { code: 'NON_VEG', label: '🍗 Non-Veg' },
-                { code: 'VEG', label: '🥦 Pure Veg' },
-                { code: 'RAYALASEEMA_SPICY', label: '🌶️ Rayalaseema Spicy' },
-                { code: 'CHEF_SPECIAL', label: '⭐ Madhu Specials' }
-              ].map(opt => (
-                <button
-                  key={opt.code}
-                  onClick={() => setDietaryFilter(opt.code)}
-                  className={`h-7 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
-                    dietaryFilter === opt.code
-                      ? 'bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white shadow-[0_2px_6px_rgba(220,38,38,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] font-bold'
-                      : 'bg-[#1C1410] text-[#D4C5B8] border border-[#3D2B21] hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+                { code: 'ALL', label: 'All Dishes', dot: null },
+                { code: 'NON_VEG', label: 'Non-Veg', dot: 'bg-[#DC2626] border-[#DC2626]' },
+                { code: 'VEG', label: 'Pure Veg', dot: 'bg-[#22C55E] border-[#22C55E]' },
+                { code: 'RAYALASEEMA_SPICY', label: 'Rayalaseema Spicy', icon: Flame },
+                { code: 'CHEF_SPECIAL', label: 'Madhu Specials', icon: Star }
+              ].map(opt => {
+                const IconComp = opt.icon;
+                const isActive = dietaryFilter === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    onClick={() => setDietaryFilter(opt.code)}
+                    className={`h-7 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                      isActive
+                        ? 'bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white shadow-[0_2px_6px_rgba(220,38,38,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] font-bold'
+                        : 'bg-[#1C1410] text-[#D4C5B8] border border-[#3D2B21] hover:text-white hover:border-[#F59E0B]/40'
+                    }`}
+                  >
+                    {opt.dot && (
+                      <span className={`w-2.5 h-2.5 rounded-sm border flex items-center justify-center bg-black/50 ${isActive ? 'border-white/80' : opt.dot.split(' ')[1]}`}>
+                        <span className={`w-1 h-1 rounded-full ${opt.dot.split(' ')[0]}`} />
+                      </span>
+                    )}
+                    {IconComp && <IconComp className={`w-3 h-3 ${isActive ? 'text-white' : 'text-[#F59E0B]'}`} />}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Course Category Horizontal Pills (All 10 Authentic Andhra Categories) */}
@@ -499,8 +534,24 @@ export default function CustomerWebsite() {
 
           </div>
 
+          {/* Active Results Count Strip */}
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#9E8C7F] px-0.5">
+            <span>
+              Showing <strong className="text-[#FFF8F0]">{filteredDishes.length}</strong> {filteredDishes.length === 1 ? 'dish' : 'dishes'}
+              {activeCourse !== 'all' ? ` in ${COURSES.find(c => c.id === activeCourse)?.label || activeCourse}` : ''}
+            </span>
+            {(searchQuery || dietaryFilter !== 'ALL' || activeCourse !== 'all') && (
+              <button
+                onClick={() => { setSearchQuery(''); setDietaryFilter('ALL'); setActiveCourse('all'); }}
+                className="text-[#F59E0B] hover:underline"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
+
           {/* Dish Cards Grid: Skeuomorphic Wood Cards with Real Photos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {filteredDishes.length === 0 ? (
               <div className="col-span-full py-16 text-center text-[#8A7B70]">
                 <UtensilsCrossed className="w-9 h-9 mx-auto text-[#3D2B21] mb-2 stroke-[1.5]" />
@@ -523,8 +574,12 @@ export default function CustomerWebsite() {
                   <article
                     key={dish.id}
                     onClick={() => openModifierModal(dish)}
-                    className={`bg-gradient-to-b from-[#221711] to-[#1A110D] border rounded-2xl p-3 flex flex-col justify-between shadow-[0_4px_16px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-[#DC2626]/50 transition-all cursor-pointer relative ${
-                      isOut ? 'border-red-900/40 opacity-60' : 'border-[#3D2B21]'
+                    className={`group bg-gradient-to-b from-[#221711] to-[#1A110D] border rounded-2xl p-3.5 flex flex-col justify-between shadow-[0_4px_16px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-[#DC2626]/50 transition-all cursor-pointer relative ${
+                      isOut
+                        ? 'border-red-900/40 opacity-60'
+                        : inCartQty > 0
+                        ? 'border-[#F59E0B]/50 ring-1 ring-[#F59E0B]/20'
+                        : 'border-[#3D2B21]'
                     }`}
                   >
                     <div>
@@ -552,8 +607,9 @@ export default function CustomerWebsite() {
                             )}
 
                             {dish.spiceLevel >= 3 && (
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40">
-                                🌶️ {dish.spiceLevel >= 4 ? 'Fiery' : 'Spicy'}
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 inline-flex items-center gap-0.5">
+                                <Flame className="w-2.5 h-2.5" />
+                                <span>{dish.spiceLevel >= 4 ? 'Fiery' : 'Spicy'}</span>
                               </span>
                             )}
                           </div>
@@ -568,11 +624,11 @@ export default function CustomerWebsite() {
                         </div>
 
                         {/* Exact Authentic Food Image */}
-                        <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden border border-[#3D2B21] flex-shrink-0 relative bg-[#120B07] shadow-inner">
+                        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-[#3D2B21] flex-shrink-0 relative bg-[#120B07] shadow-inner">
                           <img
                             src={dish.image}
                             alt={dish.name}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
                           />
                           {isOut && (
@@ -1168,23 +1224,31 @@ export default function CustomerWebsite() {
 
               <div className="space-y-2 my-3">
                 {[
-                  { type: 'water_refill', label: '💧 Water Refill', desc: 'Bring fresh drinking water' },
-                  { type: 'extra_cutlery', label: '🍽️ Extra Plates & Cutlery', desc: 'Spoons, forks, and quarter plates' },
-                  { type: 'table_clean', label: '🧹 Clean Table', desc: 'Clear used plates and wipe table' },
-                  { type: 'steward_assist', label: '🙋 Call Floor Steward', desc: 'Speak to restaurant captain' }
-                ].map(opt => (
-                  <button
-                    key={opt.type}
-                    onClick={() => handleCallService(opt.type, opt.label)}
-                    className="w-full p-3 rounded-xl bg-[#140E0A] hover:bg-[#2B1D15] border border-[#3D2B21] text-left transition-all active:scale-95 flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="text-xs font-bold text-[#FFF8F0]">{opt.label}</div>
-                      <div className="text-[10px] text-[#8A7B70]">{opt.desc}</div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-[#8A7B70]" />
-                  </button>
-                ))}
+                  { type: 'water_refill', label: 'Water Refill', desc: 'Bring fresh drinking water', icon: Droplets },
+                  { type: 'extra_cutlery', label: 'Extra Plates & Cutlery', desc: 'Spoons, forks, and quarter plates', icon: UtensilsCrossed },
+                  { type: 'table_clean', label: 'Table Clearing', desc: 'Clear used plates and wipe table', icon: Sparkles },
+                  { type: 'steward_assist', label: 'Call Floor Steward', desc: 'Speak to the dining hall captain', icon: Users }
+                ].map(opt => {
+                  const OptIcon = opt.icon;
+                  return (
+                    <button
+                      key={opt.type}
+                      onClick={() => handleCallService(opt.type, opt.label)}
+                      className="w-full p-3 rounded-xl bg-[#140E0A] hover:bg-[#2B1D15] border border-[#3D2B21] hover:border-[#F59E0B]/40 text-left transition-all active:scale-95 flex items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#221711] border border-[#3D2B21] flex items-center justify-center flex-shrink-0 text-[#F59E0B]">
+                          <OptIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[#FFF8F0]">{opt.label}</div>
+                          <div className="text-[10px] text-[#8A7B70]">{opt.desc}</div>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#8A7B70] flex-shrink-0" />
+                    </button>
+                  );
+                })}
               </div>
             </motion.div>
           </div>

@@ -192,16 +192,52 @@ export default function FloorAttendantCanvas() {
       </header>
 
       {/* Main Floor Content */}
-      <main className="flex-1 p-6 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-4 sm:p-6 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
         
+        {/* Executive Hall KPI Strip */}
+        {(() => {
+          const tableBills = tables.map(t => getTableBillDetails(t.id));
+          const occupiedCount = tableBills.filter(b => b.grandTotal > 0 && b.status !== 'paid').length;
+          const runningHallTotal = tableBills.reduce((sum, b) => sum + (b.status !== 'paid' ? b.grandTotal : 0), 0);
+          const activeTicketsCount = chits.filter(c => ['received', 'in_fire', 'plated_pass'].includes(c.status)).length;
+          return (
+            <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="bg-[#1D1A17] border border-white/[0.08] rounded-card p-3.5">
+                <span className="text-[11px] font-mono text-[#8A847A] uppercase tracking-wider block">Active Tables</span>
+                <div className="text-xl font-serif font-bold text-[#FFF8F0] mt-1 tabular-nums">
+                  {occupiedCount} <span className="text-xs font-mono text-[#8A847A] font-normal">/ {tables.length}</span>
+                </div>
+              </div>
+              <div className="bg-[#1D1A17] border border-white/[0.08] rounded-card p-3.5">
+                <span className="text-[11px] font-mono text-[#8A847A] uppercase tracking-wider block">Kitchen Tickets</span>
+                <div className="text-xl font-serif font-bold text-[#F59E0B] mt-1 tabular-nums">
+                  {activeTicketsCount} <span className="text-xs font-mono text-[#8A847A] font-normal">in progress</span>
+                </div>
+              </div>
+              <div className="bg-[#1D1A17] border border-white/[0.08] rounded-card p-3.5">
+                <span className="text-[11px] font-mono text-[#8A847A] uppercase tracking-wider block">Waiter / Bill Calls</span>
+                <div className={`text-xl font-serif font-bold mt-1 tabular-nums ${serviceQueue.length > 0 ? 'text-[#EF4444]' : 'text-[#4CC38A]'}`}>
+                  {serviceQueue.length} <span className="text-xs font-mono text-[#8A847A] font-normal">{serviceQueue.length === 1 ? 'pending' : 'pending'}</span>
+                </div>
+              </div>
+              <div className="bg-[#1D1A17] border border-[#4CC38A]/30 rounded-card p-3.5">
+                <span className="text-[11px] font-mono text-[#8A847A] uppercase tracking-wider block">Running Hall Total</span>
+                <div className="text-xl font-serif font-bold text-[#4CC38A] mt-1 tabular-nums">
+                  ₹{runningHallTotal.toLocaleString('en-IN')}
+                </div>
+              </div>
+            </section>
+          );
+        })()}
+
         {/* Payment Confirmation Toast Notification */}
         {paymentNotice && (
-          <div className="p-3 bg-[#4CC38A]/20 border border-[#4CC38A] rounded-card text-xs text-[#4CC38A] font-bold flex items-center justify-between shadow-lg animate-pulse">
+          <div className="p-3 bg-[#4CC38A]/15 border border-[#4CC38A]/70 rounded-card text-xs text-[#4CC38A] font-semibold flex items-center justify-between shadow-lg">
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
               <span>{paymentNotice}</span>
             </span>
-            <button onClick={() => setPaymentNotice(null)} className="text-xs underline text-white">Dismiss</button>
+            <button onClick={() => setPaymentNotice(null)} className="text-xs underline text-white ml-3 flex-shrink-0">Dismiss</button>
           </div>
         )}
 
@@ -210,7 +246,7 @@ export default function FloorAttendantCanvas() {
           <div className="bg-[#1D1A17] border border-[#DC2626]/40 rounded-card p-4">
             <div className="flex items-center justify-between mb-3 border-b border-white/[0.08] pb-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[#EF4444]">
-                <Bell className="w-3.5 h-3.5 text-[#DC2626] animate-bounce" />
+                <Bell className="w-3.5 h-3.5 text-[#DC2626]" />
                 <span>Active Waiter Calls & Bill Requests ({serviceQueue.length})</span>
               </div>
               <span className="text-xs text-[#8A847A] font-mono">Immediate Table Action</span>
