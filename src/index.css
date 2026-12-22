@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Timber & Crimson Slat Palette from Madhu Kurnool Storefront */
+    --surface-deep: #120D09;
+    --surface-page: #18110D;
+    --surface-card: #221812;
+    --surface-raised: #2E2018;
+    --border-hairline: rgba(245, 158, 11, 0.12);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    
+    /* Strict 3 Text Roles */
+    --text-primary: #FFF8F0;
+    --text-secondary: #D4C5B8;
+    --text-muted: #9E8C7F;
+    
+    /* Signboard Crimson Red */
+    --accent: #DC2626;
+    --accent-hover: #EF4444;
+    --accent-amber: #F59E0B;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* Real tabular figures for numbers, timers, prices, and tickets */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Vertical Timber Slat Pattern matching the real storefront facade */
+.timber-slats {
+  background-color: #221812;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(20, 13, 8, 0.95) 0px,
+    rgba(20, 13, 8, 0.95) 4px,
+    rgba(45, 31, 23, 0.98) 5px,
+    rgba(54, 38, 28, 0.98) 18px,
+    rgba(32, 22, 16, 0.95) 20px
+  );
+}
+
+.timber-slats-subtle {
+  background-color: #1a120d;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(14, 9, 6, 0.7) 0px,
+    rgba(14, 9, 6, 0.7) 3px,
+    rgba(35, 24, 18, 0.7) 4px,
+    rgba(42, 29, 21, 0.7) 16px,
+    rgba(22, 15, 11, 0.7) 18px
+  );
+}
+
+/* 3D Acrylic & Neon Sign Text Styles */
+.madhu-telugu-sign {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  color: #DC2626;
+  text-shadow: 
+    0 1px 0 #991b1b,
+    0 2px 0 #7f1d1d,
+    0 3px 0 #450a0a,
+    0 4px 8px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(220, 38, 38, 0.5);
+}
+
+.madhu-white-sign {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  color: #FFFFFF;
+  text-shadow: 
+    0 1px 0 #e5e5e5,
+    0 2px 0 #a3a3a3,
+    0 3px 6px rgba(0, 0, 0, 0.8),
+    0 0 16px rgba(255, 255, 255, 0.35);
+}
+
+/* Festive Fairy Lights Canopy Effect */
+.festive-canopy {
+  position: relative;
+}
+.festive-canopy::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: radial-gradient(circle, #F59E0B 2px, transparent 3px);
+  background-size: 16px 4px;
+  animation: fairyShimmer 2.5s infinite ease-in-out alternate;
+}
+
+@keyframes fairyShimmer {
+  0% { opacity: 0.6; filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.5)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.9)); }
+}
+
+/* Restrained scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #140E0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E2018;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A3326;
+}
+
+/* Micro-interaction utilities */
+.press-scale {
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
